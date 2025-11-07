@@ -1,0 +1,24 @@
+__________________________________
+
+CARA MANUAL PAKAI WEBAPPS ||-RENAME PDF||
+__________________________________
+(CARA PAKAI-MANUAL-)
+
+1. Buka CMD.
+2. Ganti Lokasi CMD. lokasi default CMD pasri di (c:), contoh (C:\Users\user>).
+3. cara ganti =>
+(!Ketikan, langkah-demi langkah dari bawah ini.)
+	1. d:
+	2. cd\(nama lokasi). contoh, cd\project-root
+4. jalankan server, caranya(node (nama server.js)). contoh, node server.js
+5. liat nama domainnya apa biasa nya tertulis (http://localhost:3000).
+6. copi nama domainnya(http://localhost:3000), lalu paste/ tempel alamat domain di pencarian google.
+
+
+________________________________________________________________________________________________________
+________________________________________________________________________________________________________
+(FORMAT EXCEL)
+!Contoh format excel ada file khusus nya. cari format excel bernama (contoh-excel-upload-renmaepdf).
+Pastikan format excel seperti contoh file excel.
+1. NO RESEP => memiliki nilai yang sama dengan nama pdf, contoh (0001.pdf),!harus memiliki 4 digit nomor.
+2. NO KUNJUNGAN => memiliki nilai nama baru unutk riname pdf. (!bebas nama nya apa aja.)

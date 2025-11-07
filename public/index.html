@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rename PDF Tool</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">RENAME PDF</h1>
+
+    <!-- Upload Boxes -->
+    <div class="upload-boxes">
+      <div class="upload-box" id="pdf-upload-box">
+        <div class="drop-area" id="pdf-drop-area">
+          <p>Drag & Drop PDF di sini</p>
+          <button class="btn-select" id="btn-select-pdf">Upload PDF</button>
+          <input type="file" id="input-pdf" accept="application/pdf" hidden multiple />
+        </div>
+      </div>
+
+      <div class="upload-box" id="excel-upload-box">
+        <div class="drop-area" id="excel-drop-area">
+          <p>Drag & Drop Excel di sini</p>
+          <button class="btn-select" id="btn-select-excel">Upload Excel</button>
+          <input type="file" id="input-excel" accept=".xls,.xlsx,.xlsm" hidden />
+        </div>
+      </div>
+    </div>
+
+    <!-- Result Boxes -->
+    <div class="result-boxes">
+      <div class="result-box" id="pdf-result">
+        <h2 class="sticky-header">PDF</h2>
+        <div class="scroll-container" id="pdf-scroll">
+          <ul id="pdf-file-list"></ul>
+        </div>
+        <div class="footer-buttons">
+          <div class="box1">
+            <button class="btn-delete-all" id="btn-delete-all-pdf">🗑 Hapus Semua PDF</button>
+            <span id="pdf-count" class="count-label">Count: 0</span>
+          </div>
+            <button class="btn-save-input btn-save-pdf" id="btn-save-input-pdf">💾 Save Input</button>
+        </div>
+      </div>
+
+      <div class="result-box" id="excel-result">
+        <h2 class="sticky-header">EXCEL</h2>
+        <div class="scroll-container" id="excel-scroll">
+          <ul id="excel-file-list"></ul>
+        </div>
+        <div class="footer-buttons">
+          <button class="btn-save-input btn-save-excel" id="btn-save-input-excel">💾 Save</button>
+          <div class="box2">
+            <span id="excel-count" class="count-label">Count: 0</span>
+            <button class="btn-delete-all right" id="btn-delete-all-excel">🗑 Hapus Excel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hasil Rename -->
+    <div class="result-box" id="rename-result">
+      <h2 class="sticky-header">HASIL RENAME
+        <button id="btn-download-all">⬇ Download Semua</button>
+      </h2>
+      <div class="scroll-container" id="rename-scroll">
+        <ul id="rename-file-list"></ul>
+      </div>
+      <div class="count-rename-container">
+        <span id="rename-count" class="count-label">Count: 0</span>
+      </div>
+    </div>
+
+    <div class="rename-button-container">
+      <button id="btn-rename-now" disabled>RENAME SEKARANG</button>
+    </div>
+  </div>
+
+  <!-- Modal Preview PDF -->
+  <div id="modal-preview-pdf" class="hidden">
+    <div class="modal-content pdf-preview">
+      <button id="btn-close-preview" class="btn-close">✖</button>
+      <iframe src="" frameborder="0"></iframe>
+    </div>
+  </div>
+
+  <!-- Modal Progress -->
+  <div id="modal-overlay" class="hidden">
+    <div class="modal-content">
+      <div id="modal-status">Sedang memproses...</div>
+      <div class="progress-bar"><div id="progress-inner"></div></div>
+    </div>
+  </div>
+
+  <!-- Modal Done -->
+  <div id="modal-done" class="hidden">
+    <div class="modal-content done">
+      <div class="checkmark">✔</div>
+      <div>Selesai!</div>
+      <button id="btn-close-done">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Modal Custom Popup -->
+  <div id="custom-popup" class="hidden">
+    <div class="popup-content">
+      <p id="popup-message"></p>
+      <div class="popup-buttons">
+        <button id="popup-cancel">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
